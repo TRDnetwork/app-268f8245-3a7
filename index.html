@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head><script>window.__SUPABASE_URL__="https://wmxnwapnfurwoalvkkwh.supabase.co";window.__SUPABASE_ANON_KEY__="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndteG53YXBuZnVyd29hbHZra3doIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU5MDgwODEsImV4cCI6MjA5MTQ4NDA4MX0.BNgF4LD35_Ooxtkv5Pok8ldrBeHPOCDauv-ZYG1v7_Q";</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Team Pulse</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* Critical above-the-fold styles */
+      body {
+        margin: 0;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        background-color: #f5f7fa;
+        color: #1a1d2d;
+        line-height: 1.6;
+        display: flex;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 2rem;
+      }
+      .loading {
+        font-size: 1.2rem;
+        color: #6b7280;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="loading" class="loading">Loading...</div>
+    <div id="app" class="app" style="display: none;">
+      <header class="app-header">
+        <h1>Team Pulse</h1>
+        <button id="sign-out" class="btn btn-small">Sign Out</button>
+      </header>
+
+      <main class="app-main">
+        <!-- Auth Gate -->
+        <section id="auth-gate" class="auth-gate">
+          <h2>Sign In</h2>
+          <form id="auth-form">
+            <input type="email" id="email" placeholder="Email" required />
+            <input type="password" id="password" placeholder="Password" required />
+            <div class="auth-buttons">
+              <button type="button" id="sign-up" class="btn btn-accent">Sign Up</button>
+              <button type="submit" id="sign-in" class="btn">Sign In</button>
+            </div>
+            <p id="auth-error" class="error-message"></p>
+          </form>
+        </section>
+
+        <!-- App UI -->
+        <section id="feedback-form" class="card">
+          <h2>Give Feedback</h2>
+          <form id="submit-feedback">
+            <label for="recipient">Select Coworker</label>
+            <select id="recipient" required>
+              <option value="">Choose a coworker...</option>
+            </select>
+
+            <label for="rating">Rating (1-5)</label>
+            <div class="rating-input">
+              <span class="star" data-value="1">★</span>
+              <span class="star" data-value="2">★</span>
+              <span class="star" data-value="3">★</span>
+              <span class="star" data-value="4">★</span>
+              <span class="star" data-value="5">★</span>
+            </div>
+            <input type="hidden" id="rating-value" value="" required />
+
+            <label for="comment">Comment (optional)</label>
+            <textarea id="comment" placeholder="Share your thoughts..."></textarea>
+
+            <button type="submit" class="btn btn-accent">Submit Feedback</button>
+            <p id="form-error" class="error-message"></p>
+          </form>
+        </section>
+
+        <section id="dashboard" class="card">
+          <h2>Team Ratings Dashboard</h2>
+          <div class="filter-bar">
+            <label for="department-filter">Filter by Department</label>
+            <select id="department-filter">
+              <option value="all">All Departments</option>
+            </select>
+          </div>
+
+          <div id="ratings-list">
+            <p class="empty-state">No ratings available</p>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
